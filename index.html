@@ -99,7 +99,11 @@ function rs(){const ph=Math.min(innerWidth,innerHeight)<500;H=ph?280:450;CF=ph?.
 addEventListener('resize',rs);rs();
 addEventListener('contextmenu',e=>e.preventDefault());
 const K={},KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'j',ArrowDown:'dn',s:'dn',S:'dn',w:'j',W:'j',' ':'j',j:'h',J:'h',f:'h',F:'h',Enter:'h'};
-const ADMIN_NAME='mia70153993';
+const ADMIN_NAMES = ["mia70153993", "mery"];
+
+const isAdmin =
+    ADMIN_NAMES.includes(playerName.trim().toLowerCase()) &&
+    password === "9833";
 let adminUnlocked=false,adminFly=false,adminSpeed=false;
 addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT')return;
@@ -431,7 +435,7 @@ function refreshAdminPanel(){
  $('adminInfo').textContent=adminFly?'پرواز روشن است؛ چپ/راست حرکت می‌کند، بالا/پایین را نگه دار. با «پایان پرواز» دوباره راه برو.':'پرواز خاموش است؛ برای پرواز هر زمان دکمه شروع پرواز را بزن.';
 }
 function openAdmin(){
- if(pName!==ADMIN_NAME)return;
+ if(!isAdminName(pName))return;
  if(adminUnlocked){$('adminPanel').style.display='block';refreshAdminPanel();return}
  $('adminPass').value='';$('adminMsg').textContent='';$('adminGate').style.display='flex';$('adminPass').focus();
 }
@@ -441,7 +445,7 @@ function lockAdmin(){
 }
 $('adminBtn').onclick=openAdmin;
 $('adminSubmit').onclick=()=>{
- if(pName!==ADMIN_NAME){$('adminMsg').textContent='این حساب اجازهٔ ورود ندارد.';return}
+if(!isAdminName(pName))return;$('adminMsg').textContent='این حساب اجازهٔ ورود ندارد.';return}
  if(normalizePin($('adminPass').value)==='9833'){
   adminUnlocked=true;$('adminGate').style.display='none';$('adminPanel').style.display='block';refreshAdminPanel();say('پنل ادمین فعال شد! 😈','#9f9');
  }else{$('adminMsg').textContent='رمز اشتباه است! دوباره امتحان کن.';$('adminPass').select()}
